@@ -1,0 +1,359 @@
+<!-- ================= index.html ================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insure — Humanizing your insurance</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- CSS
+  <link rel="stylesheet" href="style.css" /> -->
+  <style>
+    /* ================= style.css (MOBILE — exact match) ================= */
+:root {
+  --blue-950: hsl(256, 26%, 20%);
+  --blue-500: hsl(216, 30%, 68%);
+  --gray-950: hsl(270, 9%, 17%);
+  --gray-700: hsl(273, 4%, 51%);
+  --gray-50: hsl(0, 0%, 98%);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Karla', sans-serif;
+  background: white;
+  color: var(--gray-950);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+}
+
+img { width: 100%; display: block; }
+
+a { text-decoration: none; color: inherit; }
+
+/* ===== HEADER ===== */
+header {
+  padding: 1.5rem;
+  background: white;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.hamburger {
+  font-size: 1.4rem;
+  background: none;
+  border: none;
+}
+
+/* ===== MOBILE NAV ===== */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  background: var(--gray-950);
+  color: white;
+  display: none;
+  padding: 2rem;
+  z-index: 100;
+}
+
+.mobile-nav.active { display: block; }
+
+.close-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: white;
+}
+
+.mobile-nav ul {
+  list-style: none;
+  margin-top: 6rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  letter-spacing: 2px;
+}
+
+.mobile-nav a {
+  text-transform: uppercase;
+  font-size: 1.1rem;
+}
+
+.mobile-nav .btn-outline {
+  border: 1px solid white;
+  padding: 0.75rem 2rem;
+  display: inline-block;
+}
+
+/* ===== HERO (MOBILE) ===== */
+.hero {
+  background: var(--blue-950);
+  color: white;
+}
+
+.hero-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-image img {
+  width: 100%;
+}
+
+.hero-text {
+  padding: 4rem 1.5rem;
+  text-align: center;
+  background: var(--blue-950);
+}
+
+.hero-text h1 {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+}
+
+.hero-text p {
+  color: var(--blue-500);
+  margin-bottom: 2rem;
+}
+
+.btn-outline {
+  border: 1px solid white;
+  padding: 0.75rem 2rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  display: inline-block;
+}
+
+/* ===== FEATURES ===== */
+.features {
+  padding: 6rem 1.5rem 4rem;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 2.2rem;
+  margin-bottom: 4rem;
+}
+
+.feature {
+  margin-bottom: 3.5rem;
+}
+
+.feature i {
+  font-size: 2rem;
+  color: var(--blue-500);
+  margin-bottom: 1.5rem;
+}
+
+.feature h3 {
+  margin-bottom: 1rem;
+}
+
+.feature p {
+  color: var(--gray-700);
+}
+
+/* ===== CTA ===== */
+.cta {
+  background: var(--blue-950);
+  color: white;
+  margin: 0 1.5rem 6rem;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.cta h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--gray-50);
+  padding: 4rem 1.5rem;
+  text-align: center;
+}
+
+.footer-top {
+  margin-bottom: 3rem;
+}
+
+.socials i {
+  margin: 0 0.5rem;
+  color: var(--gray-700);
+}
+
+.footer-links {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.footer-links h4 {
+  margin: 2.5rem 0 1rem;
+  color: var(--gray-700);
+}
+
+.footer-links a {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">INSURE</div>
+    <div class="nav-links">
+      <a href="#">How we work</a>
+      <a href="#">Blog</a>
+      <a href="#">Account</a>
+      <a href="#" class="btn-outline">View plans</a>
+    </div>
+    <button class="hamburger" id="menuBtn"><i class="fas fa-bars"></i></button>
+  </nav>
+</header>
+
+<!-- Mobile Navigation -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-btn" id="closeBtn"><i class="fas fa-times"></i></button>
+  <ul>
+    <li><a href="#">How we work</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#">Account</a></li>
+    <li><a href="#" class="btn-outline">View plans</a></li>
+  </ul>
+</div>
+
+<section class="hero">
+  <div class="hero-container">
+    <div class="hero-text">
+      <h1>Humanizing your insurance.</h1>
+      <p>
+        Get your life insurance coverage easier and faster. We blend our expertise
+        and technology to help you find the plan that’s right for you.
+      </p>
+      <a href="#" class="btn-outline">View plans</a>
+    </div>
+    <div class="hero-image">
+      <img src="images/image-intro-desktop.jpg" alt="Family walking" />
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <h2>We’re different</h2>
+  <div class="feature-grid">
+    <div class="feature">
+      <i class="fas fa-bolt"></i>
+      <h3>Snappy Process</h3>
+      <p>Our application process can be completed in minutes, not hours.</p>
+    </div>
+    <div class="feature">
+      <i class="fas fa-dollar-sign"></i>
+      <h3>Affordable Prices</h3>
+      <p>We don’t want you worrying about high monthly costs.</p>
+    </div>
+    <div class="feature">
+      <i class="fas fa-user"></i>
+      <h3>People First</h3>
+      <p>Our plans aren’t full of conditions and clauses to prevent payouts.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Find out more about how we work</h2>
+  <a href="#" class="btn-outline">How we work</a>
+</section>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="logo">INSURE</div>
+      <div class="socials">
+        <i class="fab fa-facebook"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-pinterest"></i>
+        <i class="fab fa-instagram"></i>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div>
+        <h4>Our company</h4>
+        <a href="#">How we work</a>
+        <a href="#">Why insure?</a>
+        <a href="#">View plans</a>
+        <a href="#">Reviews</a>
+      </div>
+      <div>
+        <h4>Help me</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Terms of use</a>
+        <a href="#">Privacy policy</a>
+        <a href="#">Cookies</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="#">Sales</a>
+        <a href="#">Support</a>
+        <a href="#">Live chat</a>
+      </div>
+      <div>
+        <h4>Others</h4>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Licenses</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script >
+    // ================= script.js (MOBILE NAV) =================
+const menuBtn = document.getElementById('menuBtn');
+const closeBtn = document.getElementById('closeBtn');
+const mobileNav = document.getElementById('mobileNav');
+
+menuBtn.addEventListener('click', () => {
+  mobileNav.classList.add('active');
+});
+
+closeBtn.addEventListener('click', () => {
+  mobileNav.classList.remove('active');
+});
+</script>
+</body>
+</html>
+
+
+
+
+
